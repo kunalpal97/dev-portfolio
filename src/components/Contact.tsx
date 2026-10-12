@@ -1,14 +1,39 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Mail, Send, Loader2, CheckCircle2, User, MessageSquare } from "lucide-react";
+import {
+  Mail,
+  Send,
+  Loader2,
+  CheckCircle2,
+  User,
+  MessageSquare,
+} from "lucide-react";
 
 export default function Contact() {
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const [status, setStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  useEffect(() => {
+    if (status !== "success") return;
+
+    const timer = setTimeout(() => {
+      setStatus("idle");
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [status]);
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
@@ -42,19 +67,28 @@ export default function Contact() {
         className="max-w-2xl mx-auto text-center"
       >
         <p className="text-sm text-(--accent)] font-medium mb-2">Contact</p>
-        <h2 className="text-3xl sm:text-4xl font-bold mb-4">Let&apos;s Connect</h2>
+        <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+          Let&apos;s Connect
+        </h2>
         <p className="text-white/60 mb-12">
-          I&apos;m open to new opportunities and interesting conversations. Drop a message and I&apos;ll get back to you.
+          I&apos;m open to new opportunities and interesting conversations. Drop
+          a message and I&apos;ll get back to you.
         </p>
 
         <form onSubmit={handleSubmit} className="text-left space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label htmlFor="name" className="block text-sm text-white/60 mb-2">
+              <label
+                htmlFor="name"
+                className="block text-sm text-white/60 mb-2"
+              >
                 Name
               </label>
               <div className="relative">
-                <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30" />
+                <User
+                  size={16}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30"
+                />
                 <input
                   id="name"
                   name="name"
@@ -68,11 +102,17 @@ export default function Contact() {
               </div>
             </div>
             <div>
-              <label htmlFor="email" className="block text-sm text-white/60 mb-2">
+              <label
+                htmlFor="email"
+                className="block text-sm text-white/60 mb-2"
+              >
                 Email
               </label>
               <div className="relative">
-                <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30" />
+                <Mail
+                  size={16}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30"
+                />
                 <input
                   id="email"
                   name="email"
@@ -88,11 +128,17 @@ export default function Contact() {
           </div>
 
           <div>
-            <label htmlFor="message" className="block text-sm text-white/60 mb-2">
+            <label
+              htmlFor="message"
+              className="block text-sm text-white/60 mb-2"
+            >
               Message
             </label>
             <div className="relative">
-              <MessageSquare size={16} className="absolute left-4 top-4 text-white/30" />
+              <MessageSquare
+                size={16}
+                className="absolute left-4 top-4 text-white/30"
+              />
               <textarea
                 id="message"
                 name="message"
@@ -109,7 +155,7 @@ export default function Contact() {
           <button
             type="submit"
             disabled={status === "loading"}
-            className="w-full sm:w-auto px-6 py-3 rounded-full bg-(--accent)] text-black font-medium hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-6 py-3 rounded-full bg-sky-400 text-black font-medium hover:bg-sky-500 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
           >
             {status === "loading" ? (
               <>
@@ -130,7 +176,9 @@ export default function Contact() {
           </button>
 
           {status === "error" && (
-            <p className="text-sm text-red-400">Something went wrong. Please try again or email me directly.</p>
+            <p className="text-sm text-red-400">
+              Something went wrong. Please try again or email me directly.
+            </p>
           )}
         </form>
 
@@ -138,7 +186,8 @@ export default function Contact() {
           <p className="text-sm text-white/50 mb-2">Or reach me directly at</p>
           <a
             href="mailto:kunalpal460@gmail.com"
-            className="inline-flex items-center gap-2 text-(--accent) hover:opacity-80 transition-opacity">
+            className="inline-flex items-center gap-2 text-(--accent) hover:opacity-80 transition-opacity"
+          >
             <Mail size={16} />
             kunalpal460@gmail.com
           </a>

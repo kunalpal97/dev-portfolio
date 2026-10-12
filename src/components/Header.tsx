@@ -17,7 +17,6 @@ const navLinks = [
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
-
   return (
     <header className="fixed top-0 left-0 w-full z-50 bg-(--background)]/80 backdrop-blur-md border-b border-white/10">
       <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">

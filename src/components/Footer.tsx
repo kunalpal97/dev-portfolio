@@ -42,8 +42,8 @@ export default function Footer() {
     <footer className="border-t border-white/10 bg-(--background)]">
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-7 sm:flex-row">
         <p className="text-sm text-white/50">
-          © {currentYear}{" "}
-          <span className="text-white/80">Kunal Pal</span>. All rights reserved.
+          © {currentYear} <span className="text-white/80">Kunal Pal</span>. All
+          rights reserved.
         </p>
 
         <div className="flex items-center gap-2.5">

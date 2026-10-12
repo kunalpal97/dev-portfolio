@@ -18,10 +18,12 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
           <div className="lg:col-span-2 flex flex-col justify-center space-y-4">
             <p className="text-white/70 text-base leading-relaxed">
-              I&apos;m a Software Engineer who doesn&apos;t stop at writing code — I ship it, deploy it, and keep it running.
+              I&apos;m a Software Engineer who doesn&apos;t stop at writing code
+              — I ship it, deploy it, and keep it running.
             </p>
             <p className="text-white/70 text-base leading-relaxed">
-              My work spans full-stack development and the infrastructure layer that turns a working app into a production-ready system.
+              My work spans full-stack development and the infrastructure layer
+              that turns a working app into a production-ready system.
             </p>
             <div className="flex items-center gap-6 pt-2">
               <div>
@@ -44,40 +46,53 @@ export default function About() {
               <span className="w-3 h-3 rounded-full bg-red-500/70" />
               <span className="w-3 h-3 rounded-full bg-yellow-500/70" />
               <span className="w-3 h-3 rounded-full bg-green-500/70" />
-              <span className="ml-3 text-xs text-white/40 font-mono">about-me.ts</span>
+              <span className="ml-3 text-xs text-white/40 font-mono">
+                about-me.ts
+              </span>
             </div>
             <div className="p-5 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
               <pre className="whitespace-pre">
                 <span className="text-purple-400">const</span>{" "}
                 <span className="text-blue-300">kunal</span>{" "}
                 <span className="text-white/60">=</span> {"{"}
-                {"\n"}  <span className="text-cyan-300">role</span>
+                {"\n"} <span className="text-cyan-300">role</span>
                 <span className="text-white/60">:</span>{" "}
-                <span className="text-emerald-300">&quot;Software Engineer&quot;</span>,
-                {"\n"}  <span className="text-cyan-300">stack</span>
+                <span className="text-emerald-300">
+                  &quot;Software Engineer&quot;
+                </span>
+                ,{"\n"} <span className="text-cyan-300">stack</span>
                 <span className="text-white/60">:</span> [
                 <span className="text-emerald-300">&quot;Backend&quot;</span>,{" "}
                 <span className="text-emerald-300">&quot;Frontend&quot;</span>,{" "}
                 <span className="text-emerald-300">&quot;DevOps&quot;</span>],
-                {"\n"}  <span className="text-cyan-300">tools</span>
+                {"\n"} <span className="text-cyan-300">tools</span>
                 <span className="text-white/60">:</span> [
                 <span className="text-emerald-300">&quot;Docker&quot;</span>,{" "}
-                <span className="text-emerald-300">&quot;Kubernetes&quot;</span>,{" "}
-                <span className="text-emerald-300">&quot;Terraform&quot;</span>],
-                {"\n"}  <span className="text-cyan-300">cloud</span>
+                <span className="text-emerald-300">&quot;Kubernetes&quot;</span>
+                ,{" "}
+                <span className="text-emerald-300">&quot;Terraform&quot;</span>
+                ],
+                {"\n"} <span className="text-cyan-300">cloud</span>
                 <span className="text-white/60">:</span>{" "}
                 <span className="text-emerald-300">&quot;Azure&quot;</span>,
-                {"\n"}  <span className="text-cyan-300">languages</span>
+                 <span className="text-emerald-300">&quot;AWS&quot;</span>,
+                {"\n"} <span className="text-cyan-300">languages</span>
                 <span className="text-white/60">:</span> [
                 <span className="text-emerald-300">&quot;Python&quot;</span>,{" "}
-                <span className="text-emerald-300">&quot;JavaScript&quot;</span>,{" "}
-                <span className="text-emerald-300">&quot;TypeScript&quot;</span>],
-                {"\n"}  <span className="text-cyan-300">currentlyBuilding</span>
+                <span className="text-emerald-300">&quot;JavaScript&quot;</span>
+                ,{" "}
+                <span className="text-emerald-300">&quot;TypeScript&quot;</span>
+                ],
+                {"\n"} <span className="text-cyan-300">currentlyBuilding</span>
                 <span className="text-white/60">:</span>{" "}
-                <span className="text-emerald-300">&quot;reliable, scalable systems&quot;</span>,
-                {"\n"}  <span className="text-cyan-300">openTo</span>
+                <span className="text-emerald-300">
+                  &quot;reliable, scalable systems&quot;
+                </span>
+                ,{"\n"} <span className="text-cyan-300">openTo</span>
                 <span className="text-white/60">:</span>{" "}
-                <span className="text-emerald-300">&quot;new opportunities&quot;</span>
+                <span className="text-emerald-300">
+                  &quot;new opportunities&quot;
+                </span>
                 {"\n"}
                 {"}"};
               </pre>

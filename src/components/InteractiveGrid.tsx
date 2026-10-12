@@ -27,7 +27,9 @@ export default function InteractiveGrid() {
               width={cellSize}
               height={cellSize}
               className={`stroke-white/5 transition-colors duration-300 ${
-                hoveredSquare === index ? "fill-(--accent)/20" : "fill-transparent"
+                hoveredSquare === index
+                  ? "fill-(--accent)/20"
+                  : "fill-transparent"
               }`}
               onMouseEnter={() => setHoveredSquare(index)}
               onMouseLeave={() => setHoveredSquare(null)}
