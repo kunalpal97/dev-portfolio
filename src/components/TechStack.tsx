@@ -1,6 +1,4 @@
-"use client";
-
-import { useState } from "react";
+import type { ElementType } from "react";
 import {
   SiCplusplus, SiPython, SiJavascript, SiTypescript, SiMysql,
   SiReact, SiNextdotjs, SiTailwindcss, SiHtml5,
@@ -67,19 +65,20 @@ const categories = [
   },
 ];
 
-function TechCard({ name, icon: Icon, color }: { name: string; icon: React.ElementType; color: string }) {
-  const [hovered, setHovered] = useState(false);
-
+function TechCard({
+  name,
+  icon: Icon,
+  color,
+}: {
+  name: string;
+  icon: ElementType;
+  color: string;
+}) {
   return (
-    <div
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="flex items-center gap-2 px-3 py-2 rounded-lg border border-white/10 bg-white/3 hover:bg-white/6 whitespace-nowrap shrink-0 transition-all duration-200"
-      style={{ borderColor: hovered ? color : undefined }}
-    >
-      <Icon size={14} style={{ color: hovered ? color : "rgba(255,255,255,0.5)" }} className="transition-colors duration-200" />
-      <span className="text-xs text-white/60">{name}</span>
-    </div>
+    <li className="flex min-w-32 shrink-0 items-center gap-3 rounded-xl border border-white/10 bg-white/3 px-4 py-3 transition-colors hover:border-(--accent)/40 hover:bg-white/6 sm:min-w-36">
+      <Icon size={19} style={{ color }} aria-hidden="true" />
+      <span className="whitespace-nowrap text-sm text-white/85">{name}</span>
+    </li>
   );
 }
 
@@ -98,20 +97,41 @@ export default function TechStack() {
             <div key={category.title}>
               <div className="flex items-center gap-3 mb-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-(--accent)" />
-                <p className="text-sm text-white/60 font-medium uppercase tracking-wider">
+                <h3 className="text-sm text-white/75 font-medium uppercase tracking-wider">
                   {category.title}
-                </p>
+                </h3>
               </div>
 
-              <div className="group/row relative w-full overflow-hidden mask-fade">
+              <div
+                role="group"
+                className="marquee-row relative w-full overflow-hidden mask-fade"
+                aria-label={`${category.title} technologies`}
+              >
                 <div
-                  className={`flex gap-3 w-max group-hover/row:[animation-play-state:paused] ${
+                  className={`marquee-track flex w-max ${
                     catIndex % 2 === 0 ? "animate-marquee-left" : "animate-marquee-right"
                   }`}
+                  style={{ animationDuration: `${Math.max(60, category.items.length * 18)}s` }}
                 >
-                  {[...category.items, ...category.items].map((tech, i) => (
-                    <TechCard key={`${tech.name}-${i}`} name={tech.name} icon={tech.icon} color={tech.color} />
-                  ))}
+                  <div className="flex w-max shrink-0">
+                    <ul className="flex w-max shrink-0 gap-3 pr-3">
+                      {category.items.map((tech) => (
+                        <TechCard key={tech.name} name={tech.name} icon={tech.icon} color={tech.color} />
+                      ))}
+                    </ul>
+                    <ul className="marquee-duplicate flex w-max shrink-0 gap-3 pr-3" aria-hidden="true">
+                      {[...category.items, ...category.items].map((tech, i) => (
+                        <TechCard key={`${tech.name}-${i}`} name={tech.name} icon={tech.icon} color={tech.color} />
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="flex w-max shrink-0" aria-hidden="true">
+                    <ul className="marquee-duplicate flex w-max shrink-0 gap-3 pr-3">
+                      {[...category.items, ...category.items, ...category.items].map((tech, i) => (
+                        <TechCard key={`${tech.name}-${i}`} name={tech.name} icon={tech.icon} color={tech.color} />
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>
