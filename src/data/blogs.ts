@@ -91,6 +91,27 @@ CMD ["node", "server.js"]`,
       },
     ],
   },
+  // {
+  //   slug: "your-post-url-slug", // e.g. "kubernetes-basics" -> /blog/kubernetes-basics
+  //   title: "Your Post Title",
+  //   excerpt: "A short 1–2 sentence summary shown on the home page and blog list.",
+  //   date: "Dec 2026",
+  //   readTime: "5 min read",
+  //   tags: ["Kubernetes", "DevOps"],
+  //   content: [
+  //     { type: "heading", text: "Section Heading" },
+  //     { type: "paragraph", text: "Your paragraph text..." },
+  //     {
+  //       type: "list",
+  //       items: ["First bullet point", "Second bullet point"],
+  //     },
+  //     {
+  //       type: "code",
+  //       filename: "deployment.yaml", // optional
+  //       code: `apiVersion: apps/v1\nkind: Deployment`,
+  //     },
+  //   ],
+  // },
 ];
 
 export function getBlogBySlug(slug: string): BlogPost | undefined {
