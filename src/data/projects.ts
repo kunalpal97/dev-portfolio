@@ -42,7 +42,7 @@ export const projects: Project[] = [
       "Personal portfolio and technical blog with system-aware Light/Dark theming and Docker support.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
     image: "/projects/portfolio.png",
-    github: "https://github.com/kunalpal97/new_portfolio",
+    github: "https://github.com/kunalpal97/dev-portfolio",
   },
   {
     id: "brevy-url-shortener",
