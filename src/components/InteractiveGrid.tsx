@@ -26,7 +26,7 @@ export default function InteractiveGrid() {
               y={y}
               width={cellSize}
               height={cellSize}
-              className={`stroke-white/5 transition-colors duration-300 ${
+              className={`stroke-(--grid-stroke) transition-colors duration-300 ${
                 hoveredSquare === index
                   ? "fill-(--accent)/20"
                   : "fill-transparent"

@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kunal Pal — Developer Portfolio
 
-## Getting Started
+Personal portfolio and technical blog built with **Next.js 16**, **React 19**, **TypeScript**, and **Tailwind CSS v4**.
 
-First, run the development server:
+## Features
+
+- **System-Aware Light/Dark Theme** — Automatic OS theme detection with manual System / Light / Dark switcher (`next-themes`).
+- **Projects Showcase** — Compact 2×2 project grid with tech stack icons and a "Show all projects" toggle (`src/data/projects.ts`).
+- **Interactive Experience Timeline** — Expandable role highlights ("See more / Show less") and technology tags.
+- **Technical Blog (`/blog`)** — Statically generated articles (`src/data/blogs.ts`), starting with *Why Do We Need Docker?*.
+- **Contact Form** — Server-side email delivery via Resend (`/api/contact`).
+- **SEO & AI Discovery** — Open Graph / Twitter metadata, Schema.org JSON-LD (`Person`), dynamic `sitemap.xml` & `robots.txt`, and `/llms.txt`.
+- **Interactive UI Touches** — Hover-reactive background grid, typewriter hero, GitHub contribution calendar, and a cursor-following `oneko` cat.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, Turbopack), React 19, TypeScript
+- **Styling & Motion:** Tailwind CSS v4, Framer Motion, Lucide & React Icons
+- **Services & Infra:** Resend, Docker (multi-stage standalone build)
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a `.env.local` file for contact form delivery and canonical SEO URLs:
 
-## Learn More
+```env
+RESEND_API_KEY=your_resend_api_key
+NEXT_PUBLIC_SITE_URL=https://your-domain.com
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Docker
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+docker build -t kunal-portfolio .
+docker run -p 3000:3000 -e RESEND_API_KEY=your_resend_api_key kunal-portfolio
+```

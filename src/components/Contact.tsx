@@ -66,11 +66,11 @@ export default function Contact() {
         transition={{ duration: 0.6 }}
         className="max-w-2xl mx-auto text-center"
       >
-        <p className="text-sm text-(--accent)] font-medium mb-2">Contact</p>
+        <p className="text-sm text-(--accent) font-medium mb-2">Contact</p>
         <h2 className="text-3xl sm:text-4xl font-bold mb-4">
           Let&apos;s Connect
         </h2>
-        <p className="text-white/60 mb-12">
+        <p className="text-(--muted) mb-12">
           I&apos;m open to new opportunities and interesting conversations. Drop
           a message and I&apos;ll get back to you.
         </p>
@@ -80,14 +80,14 @@ export default function Contact() {
             <div>
               <label
                 htmlFor="name"
-                className="block text-sm text-white/60 mb-2"
+                className="block text-sm text-(--muted) mb-2"
               >
                 Name
               </label>
               <div className="relative">
                 <User
                   size={16}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-(--muted-subtle)"
                 />
                 <input
                   id="name"
@@ -97,21 +97,21 @@ export default function Contact() {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Your name"
-                  className="w-full pl-11 pr-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:border-(--accent)] transition-colors"
+                  className="w-full pl-11 pr-4 py-3 rounded-lg bg-(--surface-subtle) border border-(--border) text-(--foreground) placeholder:text-(--muted-subtle) focus:outline-none focus:border-(--accent) transition-colors"
                 />
               </div>
             </div>
             <div>
               <label
                 htmlFor="email"
-                className="block text-sm text-white/60 mb-2"
+                className="block text-sm text-(--muted) mb-2"
               >
                 Email
               </label>
               <div className="relative">
                 <Mail
                   size={16}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-(--muted-subtle)"
                 />
                 <input
                   id="email"
@@ -121,7 +121,7 @@ export default function Contact() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="you@example.com"
-                  className="w-full pl-11 pr-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:border-(--accent)] transition-colors"
+                  className="w-full pl-11 pr-4 py-3 rounded-lg bg-(--surface-subtle) border border-(--border) text-(--foreground) placeholder:text-(--muted-subtle) focus:outline-none focus:border-(--accent) transition-colors"
                 />
               </div>
             </div>
@@ -130,14 +130,14 @@ export default function Contact() {
           <div>
             <label
               htmlFor="message"
-              className="block text-sm text-white/60 mb-2"
+              className="block text-sm text-(--muted) mb-2"
             >
               Message
             </label>
             <div className="relative">
               <MessageSquare
                 size={16}
-                className="absolute left-4 top-4 text-white/30"
+                className="absolute left-4 top-4 text-(--muted-subtle)"
               />
               <textarea
                 id="message"
@@ -147,7 +147,7 @@ export default function Contact() {
                 value={formData.message}
                 onChange={handleChange}
                 placeholder="What would you like to say?"
-                className="w-full pl-11 pr-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:border-(--accent)] transition-colors resize-none"
+                className="w-full pl-11 pr-4 py-3 rounded-lg bg-(--surface-subtle) border border-(--border) text-(--foreground) placeholder:text-(--muted-subtle) focus:outline-none focus:border-(--accent) transition-colors resize-none"
               />
             </div>
           </div>
@@ -155,7 +155,7 @@ export default function Contact() {
           <button
             type="submit"
             disabled={status === "loading"}
-            className="w-full sm:w-auto px-6 py-3 rounded-full bg-sky-400 text-black font-medium hover:bg-sky-500 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-6 py-3 rounded-full bg-(--accent) text-(--accent-foreground) font-medium hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
           >
             {status === "loading" ? (
               <>
@@ -182,8 +182,8 @@ export default function Contact() {
           )}
         </form>
 
-        <div className="mt-10 pt-10 border-t border-white/10">
-          <p className="text-sm text-white/50 mb-2">Or reach me directly at</p>
+        <div className="mt-10 pt-10 border-t border-(--border)">
+          <p className="text-sm text-(--muted-subtle) mb-2">Or reach me directly at</p>
           <a
             href="mailto:kunalpal460@gmail.com"
             className="inline-flex items-center gap-2 text-(--accent) hover:opacity-80 transition-opacity"

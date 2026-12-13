@@ -1,0 +1,36 @@
+# Kunal Pal — Software Engineer
+
+> Portfolio of Kunal Pal, a Software Engineer specializing in Full-Stack Development, Frontend Engineering, Backend APIs, and DevOps/Cloud Infrastructure.
+
+## About
+- **Name:** Kunal Pal
+- **Role:** Software Engineer (Full-Stack, Frontend & DevOps)
+- **Education:** B.E. in Information Technology (IT)
+- **Location:** India (Remote-ready)
+- **Email:** kunalpal460@gmail.com
+
+## Core Technical Skills
+- **Frontend:** React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML5, CSS3, Framer Motion
+- **Backend & Databases:** Python (Flask, FastAPI), Node.js, Express, PostgreSQL, MySQL, MongoDB, SQLite, REST APIs, Socket.io
+- **DevOps & Cloud:** Docker, Kubernetes (KIND), Terraform, AWS (S3, Boto3), Azure, GitHub Actions CI/CD, Linux, Bash, Databricks, Snowflake
+
+## Experience
+- **Sigmoid Analytics** — DataOps Engineer Intern (Feb 2026 – Nov 2026, Bengaluru): Flask/FastAPI S3 services, Docker, Kubernetes, Terraform, GitHub Actions, Databricks, Snowflake.
+- **Intellectsia AI Services** — Software Engineer (Sept 2025 – Jan 2026, Mumbai): REST APIs, OAuth, RBAC, MySQL.
+- **Protega.ai (OIL Green Solutions)** — Software Development Engineer Intern (Apr 2025 – Aug 2025, Mumbai): Full-stack Shopify insurance platform (Remix, React, Liquid, JWT, MongoDB, Hetzner, PM2, GitHub Actions).
+
+## Featured Projects
+- **OrderFlow — Commerce Order Console:** Full-stack order management & fulfilment console (React, TypeScript, FastAPI, SQLAlchemy, Docker). Live: https://orderflow-two-ecru.vercel.app/ | GitHub: https://github.com/kunalpal97/OrderFlow
+- **Textify:** Real-time WebSocket chat application (React, Socket.io, Node.js, Express, MongoDB). Live: https://textify-azure.vercel.app | GitHub: https://github.com/kunalpal97/Textify
+- **Developer Portfolio:** Personal portfolio and blog built with Next.js, TypeScript, and Tailwind CSS. GitHub: https://github.com/kunalpal97/new_portfolio
+- **Brevy — URL Shortener:** Trackable URL shortener with analytics and QR codes.
+- **RAG Knowledge Assistant:** Retrieval-Augmented Generation document Q&A app.
+
+## Blog
+- [Why Do We Need Docker?](/blog/why-do-we-need-docker)
+
+## Profiles
+- GitHub: https://github.com/kunalpal97
+- LinkedIn: https://www.linkedin.com/in/kunal-pal-bb0220235/
+- LeetCode: https://leetcode.com/u/Kunal_7179/
+- X (Twitter): https://x.com/Kunalpal7981

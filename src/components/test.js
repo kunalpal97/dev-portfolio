@@ -1,5 +1,3 @@
-const { useCallback, useMemo } = require("react");
-
 let arr = [10 , 5 , 7 , 11 , 127 , 96 , 91 , 104]
 
 
@@ -60,3 +58,4 @@ console.log([] == "")
 // what is actual DOM ? and real dom ? 
 
 // useCallback and useMemo
+

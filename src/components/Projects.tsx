@@ -1,196 +1,185 @@
-import Image from "next/image";
-import { ExternalLink, Code2 } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+"use client";
 
-const featuredProject = {
-  title: "Textify",
-  description:
-    "A real-time chat application enabling instant messaging between users. Built with WebSocket-based communication for live, low-latency conversations, backed by a persistent message store.",
-  tech: ["React", "Socket.io", "Node.js", "Express", "MongoDB"],
-  image: "/projects/textify.png",
-  live: "https://textify-azure.vercel.app",
-  github: "https://github.com/kunalpal97/Textify",
+import { useState, type ElementType } from "react";
+import Image from "next/image";
+import { ArrowUpRight, Code2, Database, ExternalLink } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
+import {
+  SiDocker,
+  SiExpress,
+  SiFastapi,
+  SiFramer,
+  SiMongodb,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPython,
+  SiReact,
+  SiSocketdotio,
+  SiSqlite,
+  SiTailwindcss,
+  SiTypescript,
+  SiZod,
+} from "react-icons/si";
+import { projects, type Project } from "@/data/projects";
+
+const techIcons: Record<string, { icon: ElementType; color: string }> = {
+  React: { icon: SiReact, color: "#61DAFB" },
+  TypeScript: { icon: SiTypescript, color: "#3178C6" },
+  "Tailwind CSS": { icon: SiTailwindcss, color: "#06B6D4" },
+  FastAPI: { icon: SiFastapi, color: "#009688" },
+  Python: { icon: SiPython, color: "#3776AB" },
+  Docker: { icon: SiDocker, color: "#2496ED" },
+  "Socket.io": { icon: SiSocketdotio, color: "currentColor" },
+  "Node.js": { icon: SiNodedotjs, color: "#5FA04E" },
+  Express: { icon: SiExpress, color: "currentColor" },
+  MongoDB: { icon: SiMongodb, color: "#47A248" },
+  "Next.js": { icon: SiNextdotjs, color: "currentColor" },
+  "Framer Motion": { icon: SiFramer, color: "currentColor" },
+  SQLite: { icon: SiSqlite, color: "#0EA5E9" },
+  Zod: { icon: SiZod, color: "#3E67B1" },
+  "Vector DB": { icon: Database, color: "var(--accent)" },
 };
 
-const otherProjects = [
-  {
-    title: "Project Two",
-    description:
-      "Add a short description of what this project does and the problem it solves.",
-    tech: ["Tech", "Stack", "Here"],
-    image: null,
-    live: "#",
-    github: "#",
-  },
-  {
-    title: "Project Three",
-    description:
-      "Add a short description of what this project does and the problem it solves.",
-    tech: ["Tech", "Stack", "Here"],
-    image: null,
-    live: "#",
-    github: "#",
-  },
-  {
-    title: "Project Four",
-    description:
-      "Add a short description of what this project does and the problem it solves.",
-    tech: ["Tech", "Stack", "Here"],
-    image: null,
-    live: "#",
-    github: "#",
-  },
-];
-
-export default function Projects() {
+function ProjectCard({ project }: { project: Project }) {
   return (
-    <section id="projects" className="py-24 px-6">
-      <div className="max-w-5xl mx-auto">
-        <p className="text-sm text-(--accent) font-medium mb-2">Projects</p>
-        <h2 className="text-3xl sm:text-4xl font-bold mb-12">
-          Things I&apos;ve Built
-        </h2>
-
-        <div className="mb-6 flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <p className="text-xs text-white/40 uppercase tracking-wider">
-            Featured Project
-          </p>
-        </div>
-
-        <div className="group relative rounded-2xl border border-white/10 bg-white/5 overflow-hidden mb-8 hover:border-(--accent)/40 transition-colors">
-          <div className="grid grid-cols-1 md:grid-cols-2">
-            <div className="relative w-full aspect-video md:aspect-auto overflow-hidden">
-              {featuredProject.image ? (
-                <Image
-                  src={featuredProject.image}
-                  alt={`${featuredProject.title} screenshot`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center bg-linear-to-br from-white/5 to-white/10">
-                  <Code2 size={40} className="text-white/20" />
-                </div>
-              )}
-              <div className="absolute inset-0 bg-linear-to-t from-black/40 md:bg-linear-to-r md:from-transparent md:to-black/20" />
-            </div>
-
-            <div className="p-8 flex flex-col justify-center">
-              <h3 className="text-2xl font-bold text-white mb-3">
-                {featuredProject.title}
-              </h3>
-              <p className="text-sm sm:text-base text-white/60 leading-relaxed mb-5">
-                {featuredProject.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2 mb-6">
-                {featuredProject.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="text-xs px-2.5 py-1 rounded-full border border-white/15 text-white/70"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-5">
-                <a
-                  href={featuredProject.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-sm font-medium text-(--accent)] hover:opacity-80 transition-opacity"
-                >
-                  <ExternalLink size={16} />
-                  Live Demo
-                </a>
-                <a
-                  href={featuredProject.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-sm font-medium text-white/60 hover:text-white transition-colors"
-                >
-                  <FaGithub size={16} />
-                  Source Code
-                </a>
-              </div>
-            </div>
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-(--border) bg-(--surface) p-4 transition-colors hover:border-(--accent)/40">
+      <div className="relative mb-4 aspect-video w-full overflow-hidden rounded-xl border border-(--border) bg-(--surface-elevated)">
+        {project.image ? (
+          <Image
+            src={project.image}
+            alt={`${project.title} preview`}
+            fill
+            sizes="(max-width: 768px) calc(100vw - 64px), 460px"
+            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+        ) : (
+          <div className="flex h-full flex-col items-center justify-center gap-1.5 text-(--muted-subtle)">
+            <Code2 size={28} aria-hidden="true" />
+            <span className="text-[11px] font-medium">Preview coming soon</span>
           </div>
-        </div>
+        )}
+      </div>
 
-        <p className="text-xs text-white/40 uppercase tracking-wider mb-6">
-          More Projects
-        </p>
+      <div className="mb-1.5 flex items-baseline justify-between gap-3">
+        <h3 className="text-base font-semibold tracking-tight text-(--foreground)">
+          {project.title}
+        </h3>
+        <span className="shrink-0 text-xs text-(--muted-subtle)">
+          {project.year}
+        </span>
+      </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-          {otherProjects.map((project, index) => (
-            <div
-              key={project.title}
-              className="group relative rounded-2xl border border-white/10 bg-white/5 overflow-hidden hover:border-(--accent)/40 hover:-translate-y-1 transition-all duration-300"
-            >
-              <div className="relative w-full aspect-video overflow-hidden">
-                {project.image ? (
-                  <Image
-                    src={project.image}
-                    alt={`${project.title} screenshot`}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+      <p className="mb-5 line-clamp-2 text-sm leading-relaxed text-(--muted)">
+        {project.description}
+      </p>
+
+      <div className="mt-auto flex items-center justify-between gap-3 border-t border-(--border) pt-3.5">
+        <ul
+          aria-label={`${project.title} technologies`}
+          className="flex flex-wrap items-center gap-2.5"
+        >
+          {project.tech.map((name) => {
+            const entry = techIcons[name];
+            const Icon = entry?.icon;
+            return (
+              <li
+                key={name}
+                title={name}
+                className="flex items-center text-(--muted)"
+              >
+                {Icon ? (
+                  <Icon
+                    size={16}
+                    style={{ color: entry.color }}
+                    aria-label={name}
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-linear-to-br from-white/5 to-white/10">
-                    <Code2 size={28} className="text-white/20" />
-                  </div>
+                  <span className="text-[11px] font-medium">{name}</span>
                 )}
-                <span className="absolute top-3 left-3 text-xs font-mono text-white/30">
-                  {String(index + 2).padStart(2, "0")}
-                </span>
-              </div>
+              </li>
+            );
+          })}
+        </ul>
 
-              <div className="p-5">
-                <h3 className="text-base font-semibold text-white mb-2">
-                  {project.title}
-                </h3>
-                <p className="text-xs text-white/60 leading-relaxed mb-4">
-                  {project.description}
-                </p>
+        <div className="flex shrink-0 items-center gap-2">
+          {project.live && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${project.title} live demo (opens in a new tab)`}
+              title="Live Demo"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-(--border) text-(--muted) transition-colors hover:border-(--accent)/50 hover:text-(--accent)"
+            >
+              <ExternalLink size={14} aria-hidden="true" />
+            </a>
+          )}
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${project.title} source code (opens in a new tab)`}
+              title="Source Code"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-(--border) text-(--muted) transition-colors hover:border-(--accent)/50 hover:text-(--foreground)"
+            >
+              <FaGithub size={14} aria-hidden="true" />
+            </a>
+          )}
+          {!project.live && !project.github && (
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-(--muted-subtle)">
+              Soon
+              <ArrowUpRight size={12} aria-hidden="true" />
+            </span>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
 
-                <div className="flex flex-wrap gap-1.5 mb-4">
-                  {project.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="text-[10px] px-2 py-0.5 rounded-full border border-white/10 text-white/50"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
+export default function Projects() {
+  const [showAll, setShowAll] = useState(false);
+  const initialCount = 4;
+  const visibleProjects = showAll ? projects : projects.slice(0, initialCount);
 
-                <div className="flex items-center gap-4">
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-xs font-medium text-(--accent)] hover:opacity-80 transition-opacity"
-                  >
-                    <ExternalLink size={13} />
-                    Live
-                  </a>
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-xs font-medium text-white/60 hover:text-white transition-colors"
-                  >
-                    <FaGithub size={13} />
-                    Code
-                  </a>
-                </div>
-              </div>
-            </div>
+  return (
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="px-6 py-24"
+    >
+      <div className="mx-auto max-w-5xl">
+        <p className="mb-2 text-sm font-medium text-(--accent)">Projects</p>
+        <h2
+          id="projects-heading"
+          className="mb-3 text-3xl font-bold text-(--foreground) sm:text-4xl"
+        >
+          Things I&apos;ve Built
+        </h2>
+        <p className="mb-10 max-w-xl text-sm leading-relaxed text-(--muted) sm:text-base">
+          A concise look at the applications I&apos;ve built and shipped.
+        </p>
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {visibleProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
           ))}
         </div>
+
+        {projects.length > initialCount && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="rounded-full border border-(--border-strong) bg-(--surface) px-5 py-2 text-xs font-medium text-(--foreground) transition-colors hover:border-(--accent)/50 hover:text-(--accent)"
+            >
+              {showAll
+                ? "Show fewer projects"
+                : `Show all projects (${projects.length})`}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

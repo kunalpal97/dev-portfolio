@@ -6,9 +6,9 @@ import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import { SiLeetcode } from "react-icons/si";
 
 const roles = [
-  { text: "Software Engineer", color: "#22d3ee" },
-  { text: "Full-Stack Developer", color: "#a78bfa" },
-  { text: "DevOps Engineer", color: "#34d399" },
+  { text: "Software Engineer", colorClass: "text-cyan-600 dark:text-cyan-400", bgClass: "bg-cyan-600 dark:bg-cyan-400" },
+  { text: "Full-Stack Developer", colorClass: "text-violet-600 dark:text-violet-400", bgClass: "bg-violet-600 dark:bg-violet-400" },
+  { text: "DevOps Engineer", colorClass: "text-emerald-600 dark:text-emerald-400", bgClass: "bg-emerald-600 dark:bg-emerald-400" },
 ];
 
 const socialLinks = [
@@ -16,7 +16,7 @@ const socialLinks = [
     href: "https://github.com/kunalpal97",
     label: "GitHub",
     icon: FaGithub,
-    hoverColor: "hover:text-white",
+    hoverColor: "hover:text-(--foreground)",
     external: true,
   },
   {
@@ -37,14 +37,14 @@ const socialLinks = [
     href: "https://x.com/Kunalpal7981",
     label: "X (Twitter)",
     icon: FaXTwitter,
-    hoverColor: "hover:text-white",
+    hoverColor: "hover:text-(--foreground)",
     external: true,
   },
   {
     href: "mailto:kunalpal460@gmail.com",
     label: "Email",
     icon: Mail,
-    hoverColor: "hover:text-[var(--accent)]",
+    hoverColor: "hover:text-(--accent)",
     external: false,
   },
 ];
@@ -82,8 +82,11 @@ export default function Hero() {
     }
 
     if (isDeleting && charIndex === 0) {
-      setIsDeleting(false);
-      setRoleIndex((prev) => (prev + 1) % roles.length);
+      const timeout = setTimeout(() => {
+        setIsDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % roles.length);
+      }, 40);
+      return () => clearTimeout(timeout);
     }
   }, [charIndex, isDeleting, roleIndex]);
 
@@ -93,9 +96,9 @@ export default function Hero() {
       className="relative min-h-screen flex items-center justify-center px-6 pt-20"
     >
       <div className="max-w-3xl mx-auto text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/3 mb-6">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-xs text-white/60">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-(--border) bg-(--surface-subtle) mb-6">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
+          <span className="text-xs text-(--muted)">
             Available for opportunities
           </span>
         </div>
@@ -105,17 +108,15 @@ export default function Hero() {
         </h1>
 
         <h2
-          className="text-2xl sm:text-4xl font-semibold mb-6 h-10 sm:h-12 transition-colors duration-500"
-          style={{ color: roles[roleIndex].color }}
+          className={`text-2xl sm:text-4xl font-semibold mb-6 h-10 sm:h-12 transition-colors duration-500 ${roles[roleIndex].colorClass}`}
         >
           {displayText}
           <span
-            className="inline-block w-0.75 h-6 sm:h-8 ml-1 animate-pulse align-middle transition-colors duration-500"
-            style={{ backgroundColor: roles[roleIndex].color }}
+            className={`inline-block w-0.75 h-6 sm:h-8 ml-1 animate-pulse align-middle transition-colors duration-500 ${roles[roleIndex].bgClass}`}
           />
         </h2>
 
-        <p className="text-white/60 text-base sm:text-lg max-w-xl mx-auto mb-10">
+        <p className="text-(--muted) text-base sm:text-lg max-w-xl mx-auto mb-10">
           I build reliable, scalable systems — from backend services to cloud
           infrastructure. Currently focused on DevOps and cloud-native
           development.
@@ -124,7 +125,7 @@ export default function Hero() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
           <a
             href="#contact"
-            className="w-full sm:w-auto px-6 py-3 bg-sky-400 rounded-full text-black font-medium hover:opacity-90 transition-opacity"
+            className="w-full sm:w-auto px-6 py-3 bg-(--accent) rounded-full text-(--accent-foreground) font-medium hover:opacity-90 transition-opacity"
           >
             Contact Me
           </a>
@@ -132,7 +133,7 @@ export default function Hero() {
             href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto px-6 py-3 rounded-full border border-white/20 text-white font-medium hover:bg-white/5 transition-colors"
+            className="w-full sm:w-auto px-6 py-3 rounded-full border border-(--border-strong) text-(--foreground) font-medium hover:bg-(--surface-subtle) transition-colors"
           >
             View Resume
           </a>
@@ -147,7 +148,7 @@ export default function Hero() {
                 target={external ? "_blank" : undefined}
                 rel={external ? "noopener noreferrer" : undefined}
                 aria-label={label}
-                className={`text-white/60 transition-all duration-200 hover:-translate-y-1 ${hoverColor}`}
+                className={`text-(--muted) transition-all duration-200 hover:-translate-y-1 ${hoverColor}`}
               >
                 <Icon size={20} />
               </a>
@@ -159,7 +160,7 @@ export default function Hero() {
       <a
         href="#about"
         aria-label="Scroll to About section"
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/40 hover:text-white/70 transition-colors animate-bounce"
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-(--muted-subtle) hover:text-(--foreground) transition-colors animate-bounce"
       >
         <ArrowDown size={20} />
       </a>

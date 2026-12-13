@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import GitHubActivity from "./GitHubActivity";
 
 export default function About() {
   return (
@@ -17,31 +18,31 @@ export default function About() {
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
           <div className="lg:col-span-2 flex flex-col justify-center space-y-4">
-            <p className="text-white/70 text-base leading-relaxed">
+            <p className="text-(--muted) text-base leading-relaxed">
               I&apos;m a Software Engineer who doesn&apos;t stop at writing code
               — I ship it, deploy it, and keep it running.
             </p>
-            <p className="text-white/70 text-base leading-relaxed">
+            <p className="text-(--muted) text-base leading-relaxed">
               My work spans full-stack development and the infrastructure layer
               that turns a working app into a production-ready system.
             </p>
             <div className="flex items-center gap-6 pt-2">
               <div>
                 <p className="text-2xl font-bold text-(--accent)">3+</p>
-                <p className="text-xs text-white/50">Internships</p>
+                <p className="text-xs text-(--muted-subtle)">Internships</p>
               </div>
               <div>
-                <p className="text-2xl font-bold text-(--accent)]">B.E. IT</p>
-                <p className="text-xs text-white/50">Graduate</p>
+                <p className="text-2xl font-bold text-(--accent)">B.E. IT</p>
+                <p className="text-xs text-(--muted-subtle)">Graduate</p>
               </div>
               <div>
-                <p className="text-2xl font-bold text-(--accent)]">India</p>
-                <p className="text-xs text-white/50">Remote-ready</p>
+                <p className="text-2xl font-bold text-(--accent)">India</p>
+                <p className="text-xs text-(--muted-subtle)">Remote-ready</p>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-3 rounded-xl border border-white/10 bg-[#0d0d0d] overflow-hidden">
+          <div className="lg:col-span-3 rounded-xl border border-(--border) bg-[#0d0d0d] text-[#ededed] overflow-hidden shadow-lg">
             <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-white/2">
               <span className="w-3 h-3 rounded-full bg-red-500/70" />
               <span className="w-3 h-3 rounded-full bg-yellow-500/70" />
@@ -100,22 +101,7 @@ export default function About() {
           </div>
         </div>
 
-        <div className="mt-14">
-          <div className="flex items-center gap-3 mb-5">
-            <span className="w-1.5 h-1.5 rounded-full bg-(--accent)]" />
-            <p className="text-sm text-white/60 font-medium uppercase tracking-wider">
-              A Year of Building
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-white/3 p-5 sm:p-6 overflow-x-auto">
-            <img
-              src="https://contribkit.app/user/kunalpal97.svg?palette=tokyonight&background=transparent&shape=rounded"
-              alt="Kunal's GitHub contribution graph"
-              className="w-full min-w-150"
-            />
-          </div>
-        </div>
+        <GitHubActivity />
       </motion.div>
     </section>
   );
